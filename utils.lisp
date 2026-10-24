@@ -89,6 +89,17 @@ as necessary to reach length LEN"
 (defun triangular (n)
   (* 1/2 n (+ n 1)))
 
+(defun divisors (n)
+  "Returns the (unsorted) list of divisors of N"
+  (declare (type (integer 0) n))
+  (let ((first-half (loop for i from 1 to (isqrt n)
+                          when (zerop (rem n i))
+                            collect i)))
+    (unique (append first-half
+                     (mapcar (lambda (d)
+                               (/ n d))
+                             first-half )))))
+
 (defparameter infinity most-positive-fixnum)
 
 (defun sum (lst)
