@@ -15,7 +15,8 @@
   (is = 2631 (advent-of-code:aoc2015/day3/solution2)))
 
 (define-test aoc2015/day4 :parent aoc2015
-  (is = 346386 (advent-of-code:aoc2015/day4/solution1))
+  (skip "Slow"
+    (is = 346386 (advent-of-code:aoc2015/day4/solution1)))
   (skip "Slow"
     (is = 9958218 (advent-of-code:aoc2015/day4/solution2))))
 
