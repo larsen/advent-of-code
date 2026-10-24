@@ -1,5 +1,28 @@
 # advent-of-code
 
+### Progress
+
+```
+*: Problem solved
+s: Test skipped
+f: Failed test
+
+Progress: 215/524 (41.03%)
+
+          1  2  3  4  5  6  7  8  9  10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+AOC2015   ** ** ** ss ** ** ** ** ** ** ss ** ** ** ** ** ** ** *  s
+AOC2016   ** ** ** ** ss ** ** ** *f       ss **
+AOC2017   ** ** ** ** ** ** *  **
+AOC2018   ** ** *s ** ss    **
+AOC2019   ** ** s  ** ** ** *f ** ** *     *  *
+AOC2020   ** ** ** ** ** ** ** ** ** ** ** ** ** ** *s *  *s *
+AOC2021   ** ** ** ** ** ** ** *s ** ** ** *s ** *
+AOC2022   ** ** ** ** ** ** ** ** ** ** ** ** ** ** s* s     *
+AOC2023   ** ** ** ** *  ** *  *  **    **
+AOC2024   ** ** ** ** ** *
+AOC2025   *  ** *  ** *  *
+```
+
 ### Notable themes, techniques and algorithms in my solutions
 
 #### 2015
