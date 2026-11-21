@@ -63,7 +63,8 @@ corresponding day number (3)"
     ("AOC2022" . 50)
     ("AOC2023" . 50)
     ("AOC2024" . 50)
-    ("AOC2025" . 24)))
+    ("AOC2025" . 24)
+    ("AOC2026" . 24)))
 
 (defun summary-stats (tests)
   (let* ((solved-problems-count (loop with solved-counter = 0

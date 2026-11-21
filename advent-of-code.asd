@@ -152,7 +152,8 @@
                              (:file "day3")
                              (:file "day4")
                              (:file "day5")
-                             (:file "day6"))))
+                             (:file "day6")))
+               (:module "2026"))
   :in-order-to ((test-op (test-op #:advent-of-code/test))))
 
 (asdf:defsystem #:advent-of-code/test
@@ -171,5 +172,6 @@
                              (:file "2022")
                              (:file "2023")
                              (:file "2024")
-                             (:file "2025"))))
+                             (:file "2025")
+                             (:file "2026"))))
   :perform (test-op (op _) (symbol-call :advent-of-code/test :run-aoc-tests)))
