@@ -8,12 +8,16 @@
   (uiop:read-file-lines
    (asdf:system-relative-pathname 'advent-of-code filename)))
 
+(defun lines-to-grid (lines)
+  (make-array (list (length lines) (length (first lines)))
+              :element-type 'character
+              :initial-contents (loop for l in lines collect
+                                                     (loop for c across l collect c))))
+
 (defun read-grid (filename)
   (let ((raw-grid (uiop:read-file-lines
                    (asdf:system-relative-pathname 'advent-of-code filename))))
-    (make-array (list (length raw-grid) (length (first raw-grid)))
-                :element-type 'character
-                :initial-contents (loop for l in raw-grid collect (loop for c across l collect c)))))
+    (lines-to-grid raw-grid)))
 
 (defun read-all-the-numbers (filename)
   (mapcar #'parse-integer
