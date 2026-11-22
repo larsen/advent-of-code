@@ -152,14 +152,26 @@ f: Failed test
           (eql :skipped (child-status test))) "")
     ((eql :passed (status test))
      (format nil "~{~a~}" (make-list (floor (/ (duration test) 0.25))
-                                     :initial-element #\#)))
+                                     :initial-element #\*)))
     ((eql :failed (status test)) "")
     (T "")))
+
+(defmethod total-time ((report aoc-report-time))
+  (let ((test-hierarchy (test-hierarchy report)))
+    (loop with result = 0
+          for year being the hash-keys of test-hierarchy
+          for year-tests being the hash-values of test-hierarchy
+          summing (loop for idx from 0 below (length year-tests)
+                   for daily-tests = (aref year-tests idx)
+                   summing (loop for part from 1
+                            for problems-test across daily-tests
+                            summing (duration problems-test))))))
 
 (defmethod summarize ((report aoc-report-time))
   (let ((test-hierarchy (test-hierarchy report))
         (stream (output report)))
     (format stream "~&~a~%~%" (summary-stats test-hierarchy))
+    (format stream "~&~&Total running time: ~,4fs~%~%" (total-time report))
     (loop for year being the hash-keys of test-hierarchy
           for year-tests being the hash-values of test-hierarchy
           do (loop for idx from 0 below (length year-tests)
