@@ -34,7 +34,7 @@
   (loop for test across tests
         collect (coerce (loop for inner-test across test
                               collect (cond
-                                        ((and (eql :passed (status inner-test))
+                                        ((and (eql :skipped (status inner-test))
                                               (eql 'controlling-result (type-of inner-test))
                                               (eql :skipped (child-status inner-test))) #\s)
                                         ((eql :passed (status inner-test)) #\*)
