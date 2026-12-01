@@ -3,7 +3,8 @@
 (define-test aoc2025)
 
 (define-test aoc2025/day1 :parent aoc2025
-  (is = 1123 (advent-of-code:aoc2025/day1/solution1)))
+  (is = 1123 (advent-of-code:aoc2025/day1/solution1))
+  (is = 6695 (advent-of-code:aoc2025/day1/solution2)))
 
 (define-test aoc2025/day2 :parent aoc2025
   (is = 18700015741 (advent-of-code:aoc2025/day2/solution1))

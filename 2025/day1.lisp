@@ -14,17 +14,6 @@
     (values new-direction-wrapped
             new-direction)))
 
-(defun dial-apply-rotation2 (dial direction steps)
-  (multiple-value-bind (full-rotations wsteps)
-      (floor steps 100)
-    (let* ((new-direction (+ dial (if (char= #\L direction)
-                                      (* -1 wsteps)
-                                      wsteps)))
-           (new-direction-wrapped (mod new-direction 100)))
-      (values new-direction-wrapped
-              new-direction
-              full-rotations))))
-
 (defun aoc2025/day1/solution1 ()
   (loop with rotations = (read-dial-rotations)
         with p = 50
@@ -35,18 +24,34 @@
           do (incf password)
         finally (return password)))
 
+(defun step-left (p)
+  (if (= p 0)
+      99
+      (- p 1)))
+
+(defun step-right (p)
+  (if (= p 99)
+      0
+      (+ p 1)))
+
+(defun dial-apply-rotation2 (dial direction steps)
+  (let ((counter 0))
+    (loop repeat steps
+          do (setq dial (if (char= #\L direction)
+                            (step-left dial)
+                            (step-right dial)))
+             (when (= dial 0)
+               (incf counter)))
+    (values dial counter)))
+
 (defun aoc2025/day1/solution2 ()
   (loop with rotations = (read-dial-rotations)
         with p = 50
         with password = 0
         for (direction steps) in rotations
-        do (multiple-value-bind (new-direction-wrapped
-                                 new-direction
-                                 full-rotations)
+        do (multiple-value-bind (new-direction
+                                 counter)
                (dial-apply-rotation2 p direction steps)
-             (setf p new-direction-wrapped)
-             (incf password full-rotations)
-             (when (or (not (= new-direction new-direction-wrapped))
-                       (= p 0))
-               (incf password)))
-         finally (return password)))
+             (setf p new-direction)
+             (incf password counter))
+        finally (return password)))
