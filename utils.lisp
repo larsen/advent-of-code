@@ -8,6 +8,13 @@
   (uiop:read-file-lines
    (asdf:system-relative-pathname 'advent-of-code filename)))
 
+(defun chomp (str)
+  (string-right-trim '(#\Newline) str))
+
+(defun chop (str)
+  "Returns a string like STR, but without its last char"
+  (subseq str 0 (- (length str) 1)))
+
 (defun lines-to-grid (lines)
   (make-array (list (length lines) (length (first lines)))
               :element-type 'character

@@ -156,7 +156,9 @@
                (:module "2026"
                 :components ((:file "day1")
                              (:file "day2")
-                             (:file "day4"))))
+                             (:file "day4")
+                             (:file "day5")
+                             (:file "day8"))))
   :in-order-to ((test-op (test-op #:advent-of-code/test))))
 
 (asdf:defsystem #:advent-of-code/test

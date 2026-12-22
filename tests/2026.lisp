@@ -13,3 +13,9 @@
 (define-test aoc2026/day4 :parent aoc2026
   (is = 7823 (advent-of-code:aoc2026/day4/solution1))
   (is = 1803 (advent-of-code:aoc2026/day4/solution2)))
+
+(define-test aoc2026/day5 :parent aoc2026
+  (is = 23672 (advent-of-code:aoc2026/day5/solution1)))
+
+(define-test aoc2026/day8 :parent aoc2026
+  (is string= "sjgdckfjgdpsdcsj" (advent-of-code:aoc2026/day8/solution1)))
