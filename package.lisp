@@ -155,4 +155,5 @@
            aoc2026/day2/solution1 aoc2026/day2/solution2
            aoc2026/day4/solution1 aoc2026/day4/solution2
            aoc2026/day5/solution1
+           aoc2026/day7/solution1
            aoc2026/day8/solution1))

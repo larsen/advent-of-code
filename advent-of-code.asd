@@ -158,6 +158,7 @@
                              (:file "day2")
                              (:file "day4")
                              (:file "day5")
+                             (:file "day7")
                              (:file "day8"))))
   :in-order-to ((test-op (test-op #:advent-of-code/test))))
 
