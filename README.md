@@ -80,3 +80,7 @@ AOC2025   *  ** *  ** *  *
 #### 2025
 
 #### 2026
+
+| Day | Theme |
+| --- | --- |
+| Day 7 | Topological sort |
