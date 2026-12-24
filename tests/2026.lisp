@@ -18,7 +18,7 @@
   (is = 23672 (advent-of-code:aoc2026/day5/solution1)))
 
 (define-test aoc2026/day7 :parent aoc2026
-  (is = "17179,18476" (advent-of-code:aoc2026/day7/solution1)))
+  (is string= "17179,18476" (advent-of-code:aoc2026/day7/solution1)))
 
 (define-test aoc2026/day8 :parent aoc2026
   (is string= "sjgdckfjgdpsdcsj" (advent-of-code:aoc2026/day8/solution1)))
