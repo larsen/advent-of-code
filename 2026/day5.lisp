@@ -40,8 +40,6 @@
                              0)))
         finally (return value)))
 
-(defun )
-
 (defun aoc2026/day5/solution1 ()
   (sum  (unique (loop for len from 1 to 3
                       append (mapcar
