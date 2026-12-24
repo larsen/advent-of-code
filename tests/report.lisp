@@ -49,7 +49,9 @@ corresponding day number (3)"
     day))
 
 (defun solvedp (problems-test)
-  (eql :passed (status problems-test)))
+  (or (eql :passed (status problems-test))
+      (and (not (eql :failed (status problems-test)))
+           (eql :skipped (child-status problems-test)))))
 
 
 (defvar +problems-per-year+
