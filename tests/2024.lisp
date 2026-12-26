@@ -24,3 +24,6 @@
 
 (define-test aoc2024/day6 :parent aoc2024
   (is = 4778 (advent-of-code:aoc2024/day6/solution1)))
+
+(define-test aoc2024/day7 :parent aoc2024
+  (is = 2437272016585 (advent-of-code:aoc2024/day7/solution1)))
