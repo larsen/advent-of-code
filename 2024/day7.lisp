@@ -15,16 +15,6 @@
         else collect item
              and collect o))
 
-(defun intersperse-ops (operands ops)
-  (loop for index from 1 by 2 below (length operands)
-        for op in ops
-        do (setf operands
-                 (list
-                  (subseq operands 0 (- index 1))
-                  op
-                  (nthcdr index operands)))
-        finally (return operands)))
-
 (defun calculate-equation (operations)
   (labels ((%calculate (acc operations)
              (if (emptyp operations)
