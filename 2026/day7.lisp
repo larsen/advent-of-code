@@ -75,9 +75,7 @@
                                    (list "SHOVEL"))))
     (loop for vertex-name in top-ordered
           for vertex = (gethash vertex-name graph)
-          do (print vertex-name)
-             (print vertex)
-             (cond
+          do (cond
                ((not (null (shovel-location-pos vertex)))
                 '())
                ((and
@@ -89,9 +87,10 @@
                 (setf (shovel-location-pos vertex)
                       (get-between-location vertex graph))))
           finally (return
-                    (format nil "~a,~a"
-                            (cdr (assoc :x (shovel-location-pos (gethash "SHOVEL" graph))))
-                            (cdr (assoc :y (shovel-location-pos (gethash "SHOVEL" graph)))))))))
+                    (let ((shovel-vertex (gethash "SHOVEL" graph)))
+                      (format nil "~a,~a"
+                              (cdr (assoc :x (shovel-location-pos shovel-vertex)))
+                              (cdr (assoc :y (shovel-location-pos shovel-vertex)))))))))
 
 ;; (defun aoc2026/day7/solution2 ()
 ;;   (let* ((graph (read-shovel-instructions))
