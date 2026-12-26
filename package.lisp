@@ -144,7 +144,8 @@
            aoc2024/day4/solution1 aoc2024/day4/solution2
            aoc2024/day5/solution1 aoc2024/day5/solution2
            aoc2024/day6/solution1
-           aoc2024/day7/solution1
+           aoc2024/day7/solution1 aoc2024/day7/solution2
+           aoc2024/day8/solution1
 
            aoc2025/day1/solution1 aoc2025/day1/solution2
            aoc2025/day2/solution1 aoc2025/day2/solution2

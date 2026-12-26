@@ -26,7 +26,7 @@
                                        (cddr operations)))))))
     (%calculate 0 operations)))
 
-(defun check-equation (result operands)
+(defun check-equation (result operands &optional (operators '(+ *)))
   (block :main
     (labels ((%check-equation (result operands ops)
                (if (= (- (length operands) 1)
@@ -35,9 +35,8 @@
                    (when (= (calculate-equation (intersperse-ops operands ops)) result)
                      (return-from :main T))
                    ;; Otherwise, we call recursively
-                   (progn
-                     (%check-equation result operands (concatenate 'list ops (list '+)))
-                     (%check-equation result operands (concatenate 'list ops (list '*)))))))
+                   (loop for op in operators
+                         do (%check-equation result operands (concatenate 'list ops (list op)))))))
       (%check-equation result operands '()))))
 
 (defun aoc2024/day7/solution1 ()
@@ -45,5 +44,12 @@
         when (check-equation result operands)
           sum result))
 
+(defun con (a b)
+  (parse-integer (concatenate 'string
+                              (format nil "~d" a)
+                              (format nil "~d" b))))
+
 (defun aoc2024/day7/solution2 ()
-  )
+  (loop for (result operands) in (read-equations)
+        when (check-equation result operands '(+ * con))
+          sum result))
