@@ -73,3 +73,6 @@
 
 (define-test aoc2020/day18 :parent aoc2020
   (is = 14208061823964 (advent-of-code:aoc2020/day18/solution1)))
+
+(define-test aoc2020/day22 :parent aoc2020
+  (is = 32199 (advent-of-code:aoc2020/day22/solution1)))

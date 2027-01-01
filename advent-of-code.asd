@@ -94,7 +94,8 @@
                              (:file "day15")
                              (:file "day16")
                              (:file "day17")
-                             (:file "day18")))
+                             (:file "day18")
+                             (:file "day22")))
                (:module "2021"
                 :components ((:file "day1")
                              (:file "day2")

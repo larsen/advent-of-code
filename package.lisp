@@ -91,6 +91,7 @@
            aoc2020/day16/solution1
            aoc2020/day17/solution1 aoc2020/day17/solution2
            aoc2020/day18/solution1
+           aoc2020/day22/solution1
 
            aoc2021/day1/solution1 aoc2021/day1/solution2
            aoc2021/day2/solution1 aoc2021/day2/solution2
