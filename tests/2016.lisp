@@ -57,6 +57,10 @@
   (is = 96 (advent-of-code:aoc2016/day13/solution1))
   (is = 141 (advent-of-code:aoc2016/day13/solution2)))
 
+(define-test aoc2016/day16 :parent aoc2016
+  (is string= "10010010110011010" (advent-of-code:aoc2016/day16/solution1))
+  (is string= "01010100101011100" (advent-of-code:aoc2016/day16/solution2)))
+
 (define-test aoc2016/day18 :parent aoc2016
   (is = 1956 (advent-of-code:aoc2016/day18/solution1))
   (is = 19995121 (advent-of-code:aoc2016/day18/solution2)))
